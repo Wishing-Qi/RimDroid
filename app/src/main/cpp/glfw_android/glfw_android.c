@@ -164,9 +164,9 @@ JNIEXPORT void JNICALL Java_com_rimdroid_ClrActivity_glfwDisplayMode(JNIEnv* env
     LOGI("display mode %dx%d @ %d Hz", g_mode.width, g_mode.height, g_mode.refreshRate);
 }
 
-// Designator placement mode in RimWorld 1.7: 0 = none, 1 = single-tile Designator_Place (hover preview),
-// 2 = line/box draggable Designator (DraggableDimensions > 0: walls, conduits, floors, zones).
-// Polled on the game thread in glfwPollEvents via RimDroidClrHooks' delegate, read lock-free by Java.
+// Designator placement mode in RimWorld 1.7 (from the Wishing-Qi fork, 2026-11-19): RimDroidClrHooks
+// registers a query that glfwPollEvents calls on the game thread each frame; Java reads the last
+// answer lock-free (ClrActivity.placingMode: the mode, the cell size and the cell under the pointer).
 typedef int (*PFN_rd_is_placing)(void);
 static _Atomic PFN_rd_is_placing g_is_placing_cb;
 static _Atomic int g_placing;

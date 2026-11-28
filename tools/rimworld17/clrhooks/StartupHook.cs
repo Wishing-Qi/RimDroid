@@ -211,6 +211,7 @@ internal static class StartupHook
         {
             RimDroidLaxFieldNames.Install(a, Log);
             RimDroidLaxDynamicMethods.Install(a, Log);
+            RimDroidSkipRuntimeIL.Install(a, Log);
         }
     }
 
@@ -283,6 +284,7 @@ internal static class StartupHook
     }
 
     // ---- designator placement state (for ClrActivity's touch preview) ---------------------------
+    // From the Wishing-Qi fork (2026-11-19), on test.
     //
     // In RimWorld, placing a single building or installing an item (Designator_Place with
     // DraggableDimensions == 0) commits immediately on MouseDown, while previewing its ghost

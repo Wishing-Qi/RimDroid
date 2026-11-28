@@ -79,8 +79,8 @@
     <ol>
         <li>Necesitas tener <b>RimWorld</b> en <b>Steam</b> o <b>GOG</b>. RimDroid ejecuta la
             versión de <b>Linux</b> del juego, <b>RimWorld 1.6</b>; la 1.5 sigue funcionando tal cual (antigua), pero las novedades y correcciones son solo para la 1.6.</li>
-        <li>Pon el juego en la app. Con Steam, abre el menú lateral y toca
-            <b>Descargas de Steam</b>: el juego se descarga como .zip y <b>Crear una instancia</b>
+        <li>Pon el juego en la app. Con Steam, toca
+            <b>Juego</b> en la barra inferior: el juego se descarga como .zip y <b>Crear una instancia</b>
             hace con él una instancia lista. Para GOG y las demás opciones, mira <a href="#get-game">Cómo conseguir el juego</a>.</li>
         <li>Una <b>instancia</b> es una copia instalada del juego. Cada una tiene su propia tarjeta
             en la pantalla principal y sus propios ajustes en el <b>icono de engranaje</b>. Puedes
@@ -112,10 +112,12 @@
     <section id="steam-in-app">
         <h3>1. Desde Steam, dentro de la app</h3>
         <ol>
-            <li>Abre el menú lateral y toca <b>Descargas de Steam</b>, pestaña <b>Juego</b>.</li>
-            <li>Elige <b>RimWorld 1.6</b> o, si la app lo ofrece, <b>RimWorld 1.7</b>. Mientras
-                Steam no tenga una 1.7 estable, la app toma la última compilación de su rama beta
-                unstable.</li>
+            <li>Toca <b>Juego</b> en la barra inferior, pestaña <b>Juego</b>.</li>
+            <li>Elige <b>RimWorld 1.6</b> o, si la app lo ofrece, <b>RimWorld 1.7</b>. La 1.7
+                está en la rama beta unstable de Steam, que Ludeon actualiza a menudo, y puede que una
+                compilación nueva aún no funcione en RimDroid. Con <b>Última compilación compatible con
+                RimDroid</b> marcada (por defecto) la app descarga una que funciona; desmárcala para la
+                más nueva de Steam.</li>
             <li>Inicia sesión con tu cuenta de Steam. Tus datos van solo a Steam y no se guardan.
                 Aprueba el inicio de sesión en la app Steam Mobile o escribe el código de
                 Steam Guard.</li>
@@ -231,7 +233,7 @@
             cualquier .zip.</li>
         <li>Una <b>colección del Workshop</b> funciona igual: pega su enlace o ID y se descargan
             todos sus mods.</li>
-        <li><b>Steam Workshop</b>, en el menú lateral, abre el propio Workshop de RimWorld, con la
+        <li><b>Workshop</b>, en la barra inferior, abre el propio Workshop de RimWorld, con la
             búsqueda y los filtros de Steam. Toca <b>↓</b> en la tarjeta de un mod o colección (o
             <b>A la cola</b> en su página) y luego <b>Descargar</b>: la cola pasa a <b>Descargas de
             Steam</b> y se descarga como arriba. <b>A−</b> / <b>A+</b> cambian el tamaño del texto. En
@@ -245,8 +247,12 @@
         <li><b>Ordenar</b> coloca los mods activos como piden sus autores (lo que un mod necesita
             se carga antes): primero Harmony, luego Core y los DLC. Antes de cambiar nada muestra
             cuántos mods se mueven y qué mods necesarios faltan (con su número del Workshop) o están
-            desactivados. Para mover un mod a mano, arrástralo por <b>≡</b>; mantenerlo pulsado ofrece
-            <b>Mover al principio</b> / <b>Mover al final</b>.</li>
+            desactivados. <b>Instalar faltantes</b> descarga del Workshop los que faltan y los
+            instala en la instancia ya activados (Ordenar los coloca en su sitio); lo que una
+            descarga anónima no puede obtener (un DLC, un mod sin enlace al Workshop, uno de pago o
+            privado) se lista al final para añadirlo a mano. Para mover un mod a mano, arrástralo
+            por <b>≡</b>; mantenerlo pulsado ofrece <b>Mover al principio</b> /
+            <b>Mover al final</b>.</li>
         <li>El botón de copiar (dos hojas) copia los mods descargados de la instancia a otra
             instancia; los que ya tiene se dejan como están. Marca <b>Activar también los mismos
             mods, en el mismo orden</b> para pasarle también la lista de mods (se omite un DLC que no
@@ -387,7 +393,7 @@
             camera_down, camera_left, camera_right, keyboard, toggle_controls. Un pack.json opcional da
             el nombre: <code>{"format": 1, "name": "Mis iconos"}</code>; añade <code>"tint": false</code>
             para imágenes en color.</li>
-        <li>La tarjeta <b>Controles en pantalla</b> de <b>Importar / exportar</b> (barra inferior o menú lateral) guarda el diseño de una instancia
+        <li>La tarjeta <b>Controles en pantalla</b> de <b>Importar / exportar</b> (barra inferior → <b>Importar</b>) guarda el diseño de una instancia
             como archivo .json o lo carga. Los iconos no van en el archivo: en otro teléfono aplica allí
             un paquete de iconos.</li>
     </ul>
@@ -419,7 +425,7 @@
 <section id="saves">
     <h2>Partidas y ajustes</h2>
     <ul>
-        <li>La tarjeta <b>Partidas</b> de <b>Importar / exportar</b> (barra inferior o menú lateral) saca y mete
+        <li>La tarjeta <b>Partidas</b> de <b>Importar / exportar</b> (barra inferior → <b>Importar</b>) saca y mete
             las partidas de una instancia como un .zip: como copia de seguridad o para llevarlas a
             otra instancia u otro teléfono.</li>
         <li>La tarjeta <b>Ajustes del juego</b> hace lo mismo con los ajustes del

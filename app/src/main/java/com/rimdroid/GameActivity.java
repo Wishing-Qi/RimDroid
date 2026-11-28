@@ -304,7 +304,6 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback {
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
     private float tapDownX, tapDownY;
     private int dragBtnPressed; private long tapDownT; private boolean tapMoved;
-    private boolean twoPanning; private float twoDownX, twoDownY, twoLastX, twoLastY;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -562,31 +561,53 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback {
         if (hasFocus) hideSystemBars();   // re-hide after dialogs / focus regain
     }
 
+    // Two-finger pan (from the Wishing-Qi fork, 2026-11-19): once the fingers' midpoint moves, it drags
+    // the map with the middle button held, as RimWorld does with a mouse; the pinch still zooms.
+    private boolean twoPanning, twoDown;   // twoDown: the middle button really went down (it waits)
+    private float twoDownX, twoDownY, twoLastX, twoLastY;
+    // The pointer moves to the fingers first and the middle button goes down a few frames later, or the
+    // camera jumps by the pointer's move from the last touch (see ClrActivity.PAN_PRESS_DELAY_MS).
+    private final Runnable delayedTwoPress = () -> {
+        if (!twoPanning || twoDown) return;
+        try { buttonInput(2, 1, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {}
+        twoDown = true;
+    };
+
+    private void endTwoPan() {
+        ui.removeCallbacks(delayedTwoPress);
+        if (!twoPanning) return;
+        if (twoDown) try { buttonInput(2, 0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {}
+        twoPanning = false;
+        twoDown = false;
+    }
+
     // Pinch-zoom and two-finger pan: only non-stick touches reach here (overlay returns false for them).
     @Override
     public boolean onTouchEvent(MotionEvent e) {
         if (scaleDetector != null) scaleDetector.onTouchEvent(e);
         if (e.getPointerCount() >= 2 || scaling) {   // pinch-zoom + two-finger pan
+            ui.removeCallbacks(longPressRunnable);   // a 2nd finger cancels the pending right-click
+            releasePan(); panGestureOwned = false;
             int ma = e.getActionMasked();
             if (ma == MotionEvent.ACTION_POINTER_DOWN && e.getPointerCount() >= 2) {
-                if (twoPanning) { try { buttonInput(2, 0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {} twoPanning = false; }
+                endTwoPan();
                 twoDownX = twoLastX = (e.getX(0) + e.getX(1)) * 0.5f;
                 twoDownY = twoLastY = (e.getY(0) + e.getY(1)) * 0.5f;
             } else if (ma == MotionEvent.ACTION_MOVE && e.getPointerCount() >= 2) {
-                float fx = (e.getX(0) + e.getX(1)) * 0.5f, fy = (e.getY(0) + e.getY(1)) * 0.5f;
-                twoLastX = fx; twoLastY = fy;
-                float d2 = getResources().getDisplayMetrics().density;
-                if (!twoPanning && Math.hypot(fx - twoDownX, fy - twoDownY) > 6 * d2) {
-                    try { buttonInput(2, 1, gameX(fx), gameY(fy)); } catch (UnsatisfiedLinkError ig) {}
+                twoLastX = (e.getX(0) + e.getX(1)) * 0.5f;
+                twoLastY = (e.getY(0) + e.getY(1)) * 0.5f;
+                if (ClrActivity.TWO_FINGER_PAN && !twoPanning && Math.hypot(twoLastX - twoDownX, twoLastY - twoDownY) > 6 * getResources().getDisplayMetrics().density) {
+                    try { touchInput(0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {}   // 0 = move
                     twoPanning = true;
+                    twoDown = false;
+                    ui.postDelayed(delayedTwoPress, ClrActivity.PAN_PRESS_DELAY_MS);
                 } else if (twoPanning) {
-                    try { touchInput(2, gameX(fx), gameY(fy)); } catch (UnsatisfiedLinkError ig) {}
+                    try { touchInput(0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {}   // 0 = move
                 }
             } else if (ma == MotionEvent.ACTION_POINTER_UP || ma == MotionEvent.ACTION_UP || ma == MotionEvent.ACTION_CANCEL) {
-                if (twoPanning) { try { buttonInput(2, 0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {} twoPanning = false; }
+                endTwoPan();
             }
-            ui.removeCallbacks(longPressRunnable);   // a 2nd finger cancels the pending right-click
-            releasePan(); panGestureOwned = false; return true;
+            return true;
         }
         float d = getResources().getDisplayMetrics().density;
         switch (e.getActionMasked()) {
@@ -616,7 +637,7 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback {
                         try { buttonInput(dragBtnPressed, 1, gameX(tapDownX), gameY(tapDownY)); } catch (UnsatisfiedLinkError ig) {}
                     }
                     lastPanX = e.getX(); lastPanY = e.getY();
-                    try { touchInput(2, gameX(lastPanX), gameY(lastPanY)); } catch (UnsatisfiedLinkError ig) {}
+                    try { touchInput(0, gameX(lastPanX), gameY(lastPanY)); } catch (UnsatisfiedLinkError ig) {}
                 } else if (tapMoved && dragPanEnabled) {
                     // Only pan if the finger actually MOVED since last frame (gate out jitter); a
                     // displaced-but-still finger must NOT keep the camera accelerating.
@@ -632,7 +653,7 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback {
             }
             case MotionEvent.ACTION_UP:
                 releasePan();
-                if (twoPanning) { try { buttonInput(2, 0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {} twoPanning = false; }
+                endTwoPan();
                 ui.removeCallbacks(longPressRunnable);   // released → no long-press
                 // A quick tap = left click. If the long-press already fired a right-click, do NOT
                 // also left-click (that would double-act). tapMoved/scaling still exclude drags/pinch.
@@ -647,7 +668,7 @@ public class GameActivity extends Activity implements SurfaceHolder.Callback {
                 panGestureOwned = false;
                 return true;
             case MotionEvent.ACTION_CANCEL:
-                if (twoPanning) { try { buttonInput(2, 0, gameX(twoLastX), gameY(twoLastY)); } catch (UnsatisfiedLinkError ig) {} twoPanning = false; }
+                endTwoPan();
                 releasePan();
                 ui.removeCallbacks(longPressRunnable);
                 panGestureOwned = false;
