@@ -124,7 +124,7 @@ In the cloud: %2$s
          only, like the release notes it is cut from. Read with getText, so <b>/<i> are kept; keep it on
          one line, because a line break inside a string resource turns into a leading space. -->
     <string name="release_notes_title">What\'s new in v%1$s</string>
-    <string name="release_notes_body"><b>– Build with one finger (RimWorld 1.7)</b>\nPick a building, slide your finger to move its ghost, tap the same cell to place it. Walls, conduits, floors and zones drag with one finger. Thanks to Wishing-Qi!\n\n<b>– Two-finger pan</b>\nMove the map with two fingers on every engine; pinching still zooms.\n\n<b>– Latest build compatible with RimDroid</b>\nGame → RimWorld 1.7: ticked by default, it downloads a build known to work in RimDroid. Untick it for Steam\'s newest.\n\n<b>– Fixes</b>\nThe newest Harmony works on 1.7. Big mod lists no longer freeze before the main menu on Mali GPUs. The Workshop no longer closes when you leave the app. No gap under the bottom bar. The map no longer jumps when you start dragging it.\n\n<i>Before updating, back up your saves: bottom bar → Import → Saves → Export.</i></string>
+    <string name="release_notes_body"><b>– RimWorld 1.7.5026 works</b>\nBuilds 5013 and newer start again. More 1.7 mods work, Adaptive Storage too.\n\n<b>– Mod updates</b>\nMods screen: tap the round arrows to check a mod, or the top button to check them all. Green = update ready.\n\n<b>– Build with one finger on 1.6</b>\nSame as on 1.7, on the native engine.\n\n<b>– Move buttons in the game</b>\nHold the eye button (V), drag, hold it again. New: a touchpad and a scroll bar.\n\n<b>– Safe start</b>\nInstance card → ⋮ → Safe start: the game without your mods, to tell launcher problems from mod problems.\n\n<i>Before updating, back up your saves: bottom bar → Import → Saves → Export.</i></string>
     <!-- Drawer footer icon labels (accessibility) -->
     <string name="link_x">RimDroid on X</string>
     <string name="link_reddit">RimDroid on Reddit</string>
@@ -260,7 +260,7 @@ In the cloud: %2$s
     <string name="download_version_label">Game version</string>
     <string name="download_version_16">RimWorld 1.6</string>
     <string name="download_version_17">RimWorld 1.7</string>
-    <string name="download_version_17_note">RimWorld 1.7 is on Steam\'s unstable branch, and Ludeon updates it often. A fresh build may not run in RimDroid yet. With the box below ticked you get the latest build compatible with RimDroid; untick it for Steam\'s newest.</string>
+    <string name="download_version_17_note">RimWorld 1.7 comes from Steam\'s main branch, the official release.</string>
     <string name="download_17_known_good">Latest build compatible with RimDroid</string>
     <string name="download_unstable">Manifest from the unstable branch (beta)</string>
     <string name="download_user_hint">Steam username</string>
@@ -429,11 +429,15 @@ In the cloud: %2$s
     <string name="mods_sort_incompatible">Incompatible, both on:</string>
     <string name="mods_sort_conflicts">These mods\' rules contradict each other; they keep their places as far as possible:</string>
     <string name="mods_install_missing">Install missing</string>
+    <string name="mods_enable_missing">Enable missing</string>
     <string name="mods_install_missing_manual">Install by hand (not available to an anonymous Steam download):</string>
     <string name="mods_install_missing_dlc">%1$s: a DLC, bought on Steam</string>
     <string name="mods_install_missing_no_id">%1$s: no Workshop link in the mod</string>
     <string name="mods_install_missing_no_instance">Instance %1$s is gone. The downloaded mods stay in the Download folder.</string>
     <string name="mods_install_missing_enabled">Switched on:%1$s\n\nTap Sort to put them in their places.</string>
+    <string name="mods_disable_dependents">Disable dependents</string>
+    <string name="mods_disable_dependents_confirm">Switch off these mods? Each needs a mod that is not on, directly or through another mod:%1$s\n\nThe other mods keep their order.</string>
+    <string name="mods_disable_dependents_apply">Disable</string>
     <string name="mods_move_top">Move to the top</string>
     <string name="mods_move_up">Move up</string>
     <string name="mods_move_down">Move down</string>
@@ -561,4 +565,33 @@ In the cloud: %2$s
     <string name="projects_page">Page</string>
     <string name="projects_latest_version">Latest version: %1$s</string>
     <string name="projects_here">You are here</string>
+    <!-- Instance card: the game build under the instance name. -->
+    <string name="instance_version">Version %1$s</string>
+    <!-- In-game controls editing (hold the V button): the banner on top. -->
+    <string name="controls_ingame_edit_hint">Drag to move · hold V to finish</string>
+    <!-- Launcher: the install progress card on the main screen. -->
+    <string name="install_progress_installing">Installing %1$s…</string>
+    <string name="install_progress_updating">Updating %1$s…</string>
+    <string name="install_progress_restoring">Restoring %1$s…</string>
+    <string name="install_progress_libs">Installing renderer libraries…</string>
+    <string name="install_progress_copying">Copying the game archive…</string>
+    <!-- Safe start (instance menu): one launch without mods, default settings. -->
+    <string name="safe_start">Safe start</string>
+    <string name="safe_start_title">Safe start of %1$s</string>
+    <string name="safe_start_message">The game starts once without your mods, with the game\'s default options and the launcher\'s default settings. Your mods, settings and saves are not touched.\n\nIf the game reaches its main menu, it works on this phone and the trouble is in your mods or settings. If it does not, send a bug report right after.</string>
+    <string name="safe_start_go">Start</string>
+    <string name="safe_start_passed_title">Safe start passed</string>
+    <string name="safe_start_passed">The game reached its main menu without your mods and settings: it works on this phone. The problem is in your mods or settings: turn mods off in halves to find the one.</string>
+    <string name="safe_start_failed_title">Safe start failed</string>
+    <string name="safe_start_failed">The game closed before its main menu even without mods and with default settings. Please send a bug report now (side menu → Report a bug).</string>
+    <!-- Mods screen: Workshop update check (mods.ModUpdates). -->
+    <string name="mods_update_check">Check for an update</string>
+    <string name="mods_update_check_all">Check all mods for updates</string>
+    <string name="mods_update_none_checkable">No Workshop mods to check here.</string>
+    <string name="mods_update_failed">Could not reach Steam for some mods. Check the connection and try again.</string>
+    <string name="mods_update_all_current">All mods are up to date.</string>
+    <string name="mods_update_available_one">An update is available: tap the green button to download it.</string>
+    <string name="mods_update_current_one">This mod is up to date.</string>
+    <string name="mods_update_found">Updates for %1$d mod(s)</string>
+    <string name="mods_update_download">Download</string>
 </resources>

@@ -239,7 +239,7 @@
     <string name="download_version_label">Версия игры</string>
     <string name="download_version_16">RimWorld 1.6</string>
     <string name="download_version_17">RimWorld 1.7</string>
-    <string name="download_version_17_note">RimWorld 1.7 пока на ветке unstable в Steam, и Ludeon часто её обновляют. Свежая сборка может ещё не работать в RimDroid. С галочкой ниже скачается последняя совместимая с RimDroid сборка; снимите её, чтобы взять самую новую из Steam.</string>
+    <string name="download_version_17_note">RimWorld 1.7 скачивается из основной ветки Steam — это официальный релиз.</string>
     <string name="download_17_known_good">Последняя совместимая с RimDroid сборка</string>
     <string name="download_unstable">Манифест из ветки unstable (бета)</string>
     <string name="download_user_hint">Логин Steam</string>
@@ -374,7 +374,7 @@
     <string name="vk_compat_off">Выключено</string>
     <string name="vk_compat_hint">Включи, если картинка замирает на логотипе или в меню, а игра при этом продолжает работать. Картинка та же, Unity иначе собирает каждый кадр. Действует со следующего запуска.</string>
     <string name="release_notes_title">Что нового в v%1$s</string>
-    <string name="release_notes_body"><b>– Стройка одним пальцем (RimWorld 1.7)</b>\nВыберите постройку, ведите пальцем — призрак едет следом, тап по той же клетке ставит её. Стены, трубы, полы и зоны тянутся одним пальцем. Спасибо Wishing-Qi!\n\n<b>– Карта двумя пальцами</b>\nДвумя пальцами карта двигается на всех движках, щипок по-прежнему меняет масштаб.\n\n<b>– Последняя совместимая с RimDroid сборка</b>\nИгра → RimWorld 1.7: галочка стоит по умолчанию и качает сборку, которая точно работает в RimDroid. Снимите её, чтобы взять самую новую из Steam.\n\n<b>– Исправления</b>\nСвежая Harmony работает на 1.7. Большие списки модов больше не зависают перед главным меню на видеокартах Mali. Мастерская не закрывается, когда вы сворачиваете приложение. Нет пробела под нижним меню. Карта не прыгает в начале перетаскивания.\n\n<i>Перед обновлением сделайте копию сохранений: нижнее меню → Импорт → Сохранения → Экспорт.</i></string>
+    <string name="release_notes_body"><b>– Работает RimWorld 1.7.5026</b>\nСборки 5013 и новее снова запускаются. На 1.7 работает больше модов, в том числе Adaptive Storage.\n\n<b>– Обновления модов</b>\nЭкран модов: круглые стрелки проверяют мод, кнопка вверху — все сразу. Зелёная — обновление готово.\n\n<b>– Стройка одним пальцем на 1.6</b>\nКак на 1.7, на нативном движке.\n\n<b>– Кнопки двигаются прямо в игре</b>\nПодержите кнопку с глазом (V), перетащите, подержите ещё раз. Новое: тачпад и полоса прокрутки.\n\n<b>– Безопасный запуск</b>\nКарточка инстанса → ⋮ → Безопасный запуск: игра без ваших модов, чтобы отличить проблемы лаунчера от проблем модов.\n\n<i>Перед обновлением сделайте копию сохранений: нижнее меню → Импорт → Сохранения → Экспорт.</i></string>
     <string name="nav_mods">Моды</string>
     <string name="mods_active">Включённые (%1$d) — в порядке загрузки</string>
     <string name="mods_inactive">Выключенные (%1$d)</string>
@@ -408,11 +408,15 @@
     <string name="mods_sort_incompatible">Несовместимы, включены оба:</string>
     <string name="mods_sort_conflicts">Правила этих модов противоречат друг другу; они по возможности остаются на своих местах:</string>
     <string name="mods_install_missing">Установить недостающие</string>
+    <string name="mods_enable_missing">Включить недостающие</string>
     <string name="mods_install_missing_manual">Установите вручную (анонимная загрузка из Steam их не достанет):</string>
     <string name="mods_install_missing_dlc">%1$s: DLC, покупается в Steam</string>
     <string name="mods_install_missing_no_id">%1$s: в моде нет ссылки на Workshop</string>
     <string name="mods_install_missing_no_instance">Инстанса %1$s больше нет. Скачанные моды остались в папке Download.</string>
     <string name="mods_install_missing_enabled">Включены:%1$s\n\nНажмите «Сортировать», чтобы расставить их по местам.</string>
+    <string name="mods_disable_dependents">Отключить зависящие</string>
+    <string name="mods_disable_dependents_confirm">Отключить эти моды? Каждому из них, напрямую или через другой мод, нужен мод, который не включён:%1$s\n\nОстальные моды сохранят свой порядок.</string>
+    <string name="mods_disable_dependents_apply">Отключить</string>
     <string name="mods_move_top">В начало</string>
     <string name="mods_move_up">Выше</string>
     <string name="mods_move_down">Ниже</string>
@@ -539,4 +543,33 @@
     <string name="projects_page">Страница</string>
     <string name="projects_latest_version">Последняя версия: %1$s</string>
     <string name="projects_here">Вы здесь</string>
+    <!-- Instance card: the game build under the instance name. -->
+    <string name="instance_version">Версия %1$s</string>
+    <!-- In-game controls editing (hold the V button): the banner on top. -->
+    <string name="controls_ingame_edit_hint">Перетащите кнопки · удерживайте V, чтобы закончить</string>
+    <!-- Launcher: the install progress card on the main screen. -->
+    <string name="install_progress_installing">Установка %1$s…</string>
+    <string name="install_progress_updating">Обновление %1$s…</string>
+    <string name="install_progress_restoring">Восстановление %1$s…</string>
+    <string name="install_progress_libs">Установка библиотек рендера…</string>
+    <string name="install_progress_copying">Копирование архива игры…</string>
+    <!-- Safe start (instance menu): one launch without mods, default settings. -->
+    <string name="safe_start">Безопасный запуск</string>
+    <string name="safe_start_title">Безопасный запуск: %1$s</string>
+    <string name="safe_start_message">Игра запустится один раз без ваших модов, с настройками игры и лаунчера по умолчанию. Ваши моды, настройки и сохранения не меняются.\n\nЕсли игра дойдёт до главного меню, значит, на этом телефоне она работает, а проблема в модах или настройках. Если нет, сразу отправьте отчёт об ошибке.</string>
+    <string name="safe_start_go">Запустить</string>
+    <string name="safe_start_passed_title">Безопасный запуск прошёл</string>
+    <string name="safe_start_passed">Игра дошла до главного меню без ваших модов и настроек: на этом телефоне она работает. Проблема в модах или настройках: выключайте моды половинами, чтобы найти виноватый.</string>
+    <string name="safe_start_failed_title">Безопасный запуск не прошёл</string>
+    <string name="safe_start_failed">Игра закрылась до главного меню даже без модов и с настройками по умолчанию. Пожалуйста, отправьте отчёт об ошибке сейчас (боковое меню → Сообщить об ошибке).</string>
+    <!-- Mods screen: Workshop update check (mods.ModUpdates). -->
+    <string name="mods_update_check">Проверить обновление</string>
+    <string name="mods_update_check_all">Проверить обновления всех модов</string>
+    <string name="mods_update_none_checkable">Здесь нет модов из Мастерской для проверки.</string>
+    <string name="mods_update_failed">Не удалось связаться со Steam для части модов. Проверьте подключение и попробуйте ещё раз.</string>
+    <string name="mods_update_all_current">Все моды актуальны.</string>
+    <string name="mods_update_available_one">Есть обновление: нажмите зелёную кнопку, чтобы скачать его.</string>
+    <string name="mods_update_current_one">Мод актуален.</string>
+    <string name="mods_update_found">Обновления для модов: %1$d</string>
+    <string name="mods_update_download">Скачать</string>
 </resources>
